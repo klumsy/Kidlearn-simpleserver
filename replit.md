@@ -1,6 +1,6 @@
 # Overview
 
-This is a minimal educational web application built using only Python's standard library without any external frameworks. The application demonstrates basic web server functionality with cookie-based session authentication. It serves as a learning tool for understanding fundamental web development concepts including HTTP request handling, user authentication, session management, and cookie-based state persistence.
+This is a minimal educational web application built using only Python's standard library without any external frameworks. The application demonstrates the absolute simplest possible web server implementation with cookie-based authentication. It serves as a learning tool for understanding fundamental web development concepts including HTTP request handling, user authentication, and cookie-based state persistence. The entire application logic is contained within a single method to maintain maximum simplicity.
 
 # User Preferences
 
@@ -9,25 +9,25 @@ Preferred communication style: Simple, everyday language.
 # System Architecture
 
 ## Web Server Architecture
-- **Single-file application**: All functionality contained in `server.py` for simplicity
+- **Single-file application**: All functionality contained in `server.py` for maximum simplicity
 - **Standard library only**: Uses Python's built-in `http.server` module to avoid external dependencies
-- **Single handler pattern**: `MinimalWebHandler` class extends `BaseHTTPRequestHandler` to process all HTTP requests (GET and POST)
+- **Single method pattern**: All HTTP request handling (GET and POST) managed by one `handle_request()` method
 
 ## Authentication System
-- **Hash-based password storage**: User passwords stored as SHA256 hashes in a simple dictionary
-- **Cookie-based sessions**: Authentication state maintained through browser cookies containing session IDs
-- **In-memory session store**: Active sessions stored in a global dictionary mapping session IDs to usernames
-- **Simple session creation**: Session IDs generated using SHA256 hash of username plus random value
+- **Plain text password storage**: User credentials stored as simple key-value pairs in dictionary for educational simplicity
+- **Cookie-based authentication**: User login state maintained through simple browser cookies containing username
+- **No server-side sessions**: Authentication state stored entirely in browser cookies to eliminate server-side complexity
+- **Hardcoded credentials**: Two test users (admin/password, user/123456) defined directly in code
 
 ## Data Storage
-- **In-memory storage**: All user data and sessions stored in Python dictionaries
-- **No persistence**: Data resets when server restarts (educational/demo purposes)
-- **Hardcoded users**: Default users defined directly in code for simplicity
+- **No persistent storage**: All data is temporary and resets when server restarts
+- **Cookie-only state**: No server-side session storage or databases
+- **Hardcoded users**: Default users defined directly in code for educational purposes
 
 ## Security Considerations
-- **Password hashing**: Uses SHA256 for password storage (educational level security)
-- **Session management**: Basic session invalidation and tracking
-- **Minimal attack surface**: Simple implementation reduces complexity but lacks production security features
+- **Educational-level security**: Plain text passwords and simple cookie authentication for learning purposes only
+- **Minimal implementation**: Prioritizes code simplicity over security features
+- **No production security**: Not suitable for real-world applications
 
 # External Dependencies
 
