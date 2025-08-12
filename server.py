@@ -21,9 +21,6 @@ class MinimalWebHandler(http.server.BaseHTTPRequestHandler):
         path = parsed_url.path
         post_params = {}
         
-        # Debug breakpoint: Set breakpoint here to inspect incoming requests
-        print(f"DEBUG: Request {self.command} {path}")
-        
         if self.command == 'POST':
             content_length = int(self.headers.get('Content-Length', 0))
             post_data = self.rfile.read(content_length).decode('utf-8')
