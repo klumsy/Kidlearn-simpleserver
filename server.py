@@ -5,13 +5,6 @@ import random
 import math
 import os
 
-# Simple debugging flag - set to True to enable debug prints
-DEBUG = True
-
-def debug_print(message):
-    if DEBUG:
-        print(f"[DEBUG] {message}")
-
 class MinimalWebHandler(http.server.BaseHTTPRequestHandler):
     def log_message(self, format, *args):
         return
@@ -28,13 +21,10 @@ class MinimalWebHandler(http.server.BaseHTTPRequestHandler):
         path = parsed_url.path
         post_params = {}
         
-        debug_print(f"Request {self.command} {path}")
-        
         if self.command == 'POST':
             content_length = int(self.headers.get('Content-Length', 0))
             post_data = self.rfile.read(content_length).decode('utf-8')
             post_params = urllib.parse.parse_qs(post_data)
-            debug_print(f"POST data: {post_params}")
         
         # Simple hardcoded credentials
         valid_users = {"admin": "password", "user": "123456"}
@@ -43,14 +33,12 @@ class MinimalWebHandler(http.server.BaseHTTPRequestHandler):
         logged_in_user = None
         if 'Cookie' in self.headers:
             cookies = self.headers['Cookie']
-            debug_print(f"Cookies: {cookies}")
             for cookie in cookies.split(';'):
                 cookie = cookie.strip()
                 if cookie.startswith('user='):
                     username = cookie.split('=')[1]
                     if username in valid_users:
                         logged_in_user = username
-                        debug_print(f"Found logged in user: {username}")
         
         # Handle logout
         if post_params.get('action', [''])[0] == 'logout':
@@ -64,10 +52,8 @@ class MinimalWebHandler(http.server.BaseHTTPRequestHandler):
         if post_params.get('action', [''])[0] == 'login':
             username = post_params.get('username', [''])[0]
             password = post_params.get('password', [''])[0]
-            debug_print(f"Login attempt: {username} / {password}")
             
             if username in valid_users and valid_users[username] == password:
-                debug_print(f"Login successful for {username}")
                 self.send_response(302)
                 self.send_header('Location', path)
                 self.send_header('Set-Cookie', f'user={username}; path=/')
