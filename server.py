@@ -21,6 +21,9 @@ class MinimalWebHandler(http.server.BaseHTTPRequestHandler):
         path = parsed_url.path
         post_params = {}
         
+        # Debug breakpoint: Set breakpoint here to inspect incoming requests
+        print(f"DEBUG: Request {self.command} {path}")
+        
         if self.command == 'POST':
             content_length = int(self.headers.get('Content-Length', 0))
             post_data = self.rfile.read(content_length).decode('utf-8')
@@ -92,7 +95,7 @@ class MinimalWebHandler(http.server.BaseHTTPRequestHandler):
 <h1>Login Required</h1>
 <form method="post" action="{path}">
 <p>Username: <input type="text" name="username" required></p>
-<p>Password: <input type="password" name="password" required></p>
+<p>Password: <input type="`" name="password" required></p>
 <p><input type="submit" value="Login"></p>
 <input type="hidden" name="action" value="login">
 </form>
@@ -176,7 +179,7 @@ class MinimalWebHandler(http.server.BaseHTTPRequestHandler):
             self.send_response(404)
             self.send_header('Content-type', 'text/html')
             self.end_headers()
-            self.wfile.write(b"<html><body><h1>404 Not Found</h1></body></html>")
+            self.wfile.write(b"<html><body><h1>404 Not Found Stupid</h1></body></html>")
 
 def run_server(port=5000):
     server_address = ('0.0.0.0', port)
